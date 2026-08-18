@@ -14,6 +14,15 @@ resource "aws_s3_bucket" "backend" {
       }
     }
   }
+
+  # Brighte fork: optional S3 access-logging block, opt-in via var.logging.
+  dynamic "logging" {
+    for_each = var.logging == null ? [] : [var.logging]
+    content {
+      target_bucket = logging.value.target_bucket
+      target_prefix = logging.value.target_prefix
+    }
+  }
 }
 
 resource "aws_s3_bucket_public_access_block" "backend" {

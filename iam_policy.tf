@@ -7,8 +7,13 @@ data "aws_iam_policy_document" "iam-role-policy-restricted" {
   }
 
   statement {
-    actions   = ["s3:GetObject", "s3:PutObject"]
-    resources = ["arn:aws:s3:::${aws_s3_bucket.backend.id}/env:/${element(var.workspaces, count.index)}/*"]
+    actions = ["s3:GetObject", "s3:PutObject"]
+    # Brighte fork: extend with var.restricted_extra_resource_prefixes for the
+    # current workspace (default empty list — matches upstream).
+    resources = concat(
+      ["arn:aws:s3:::${aws_s3_bucket.backend.id}/env:/${element(var.workspaces, count.index)}/*"],
+      lookup(var.restricted_extra_resource_prefixes, element(var.workspaces, count.index), []),
+    )
   }
 
   statement {

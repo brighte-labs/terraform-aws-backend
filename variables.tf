@@ -25,3 +25,26 @@ variable "assume_policy" {
 
   default = {}
 }
+
+# Brighte fork addition.
+# Optional S3 access-logging config for the state bucket. Set to null (default)
+# to skip the block entirely — matches upstream DNX 1.1.0 behaviour.
+variable "logging" {
+  type = object({
+    target_bucket = string
+    target_prefix = string
+  })
+  description = "Optional S3 access-logging configuration for the state bucket. When null, no logging block is emitted."
+  default     = null
+}
+
+# Brighte fork addition.
+# Map keyed by workspace name → list of extra S3 resource ARNs to include in
+# the restricted role's inline policy (s3:GetObject/PutObject statement).
+# Used to preserve grants to legacy env:/<workspace>-* state prefixes that
+# were added out-of-band and are load-bearing.
+variable "restricted_extra_resource_prefixes" {
+  type        = map(list(string))
+  description = "Per-workspace list of extra S3 resource ARNs granted to the restricted role. Keyed by workspace name; values concatenated with the default env:/<workspace>/* grant."
+  default     = {}
+}
