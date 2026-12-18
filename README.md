@@ -84,3 +84,13 @@ Module managed by [DNX Solutions](https://github.com/DNXLabs).
 
 ## License
 Apache 2 Licensed. See [LICENSE](https://github.com/DNXLabs/terraform-aws-backend/blob/master/LICENSE) for full details.
+
+## Dependency updates
+
+Each week, Dependabot checks GitHub Actions and the AWS provider requirement in the root module’s `versions.tf`.
+
+GitHub Actions are checked on Mondays. New action releases have a one-day wait. Minor and patch updates go together, and major upgrades get separate PRs.
+
+Dependabot can keep up to two routine update PRs open for each update rule. If a PR raises the minimum provider version, check whether repos using this module can meet the new requirement.
+
+Review the pull request before merging. See the [Dependabot settings](.github/dependabot.yml).
